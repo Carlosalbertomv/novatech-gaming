@@ -1,0 +1,5 @@
+:host { display: block; min-height: 100vh; }
+.route-stage { min-height: 55vh; }
+.route-stage > * { display: block; animation: route-enter .42s ease both; }
+@keyframes route-enter { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .route-stage > * { animation: none; } }

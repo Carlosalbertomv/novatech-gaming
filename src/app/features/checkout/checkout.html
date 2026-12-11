@@ -1,0 +1,38 @@
+<main class="container page-shell">
+  @if (completed()) {
+    <section class="success-card surface-card">
+      <span class="success-mark">✓</span><span class="eyebrow">SOLICITUD RECIBIDA</span>
+      <h1>¡Gracias, {{ customerName() }}!</h1>
+      <p>Tu pedido fue registrado correctamente. Nuestro equipo se pondrá en contacto contigo para confirmar disponibilidad y coordinar el pago y la entrega.</p>
+      <a class="button button-primary" routerLink="/">Volver al inicio</a>
+    </section>
+  } @else if (!cart.items().length) {
+    <section class="success-card surface-card">
+      <span class="eyebrow">TU PEDIDO</span><h1>No hay productos para confirmar.</h1>
+      <p>Agrega productos al carrito y vuelve aquí para completar tu solicitud.</p>
+      <a class="button button-primary" routerLink="/productos">Explorar catálogo</a>
+    </section>
+  } @else {
+    <header class="page-intro"><span class="eyebrow">UN ÚLTIMO PASO</span><h1>Finaliza tu <span>pedido.</span></h1><p>Completa tus datos. La compra es una solicitud simulada; coordinaremos el pago contigo.</p></header>
+    <div class="checkout-layout">
+      <form class="checkout-form surface-card" #orderForm="ngForm" (ngSubmit)="confirmOrder(orderForm)">
+        <h2>Datos de contacto</h2>
+        <div class="form-grid">
+          <div class="form-field"><label for="name">Nombre completo</label><input id="name" name="name" ngModel required minlength="2" autocomplete="name" placeholder="Tu nombre"><span class="form-error" [hidden]="!orderForm.submitted || !orderForm.controls['name']?.invalid">Ingresa tu nombre completo.</span></div>
+          <div class="form-field"><label for="phone">Teléfono / WhatsApp</label><input id="phone" name="phone" ngModel required pattern="[0-9+ ()-]{7,20}" autocomplete="tel" placeholder="+591 700 00000"><span class="form-error" [hidden]="!orderForm.submitted || !orderForm.controls['phone']?.invalid">Ingresa un teléfono válido.</span></div>
+          <div class="form-field full-field"><label for="email">Correo electrónico</label><input id="email" name="email" ngModel required email autocomplete="email" placeholder="tu@correo.com"><span class="form-error" [hidden]="!orderForm.submitted || !orderForm.controls['email']?.invalid">Ingresa un correo válido.</span></div>
+          <div class="form-field full-field"><label for="address">Dirección de entrega</label><textarea id="address" name="address" ngModel required minlength="5" autocomplete="street-address" placeholder="Zona, calle, número y referencias"></textarea><span class="form-error" [hidden]="!orderForm.submitted || !orderForm.controls['address']?.invalid">Completa tu dirección.</span></div>
+          <div class="form-field full-field"><label for="payment">Método de pago preferido</label><select id="payment" name="payment" ngModel required><option value="" disabled selected>Selecciona una opción</option><option value="transferencia">Transferencia bancaria</option><option value="qr">Pago QR</option><option value="efectivo">Efectivo al recoger</option></select></div>
+        </div>
+        <button class="button button-primary confirm-button" type="submit">Confirmar pedido <span>→</span></button>
+        <p class="form-disclaimer">No se realizará ningún cobro en línea. Confirmaremos los detalles por teléfono.</p>
+      </form>
+      <aside class="order-summary surface-card">
+        <h2>Resumen del pedido</h2>
+        @for (item of cart.items(); track item.product.id) { <div class="checkout-product"><span>{{ item.product.name }} <small>× {{ item.quantity }}</small></span><strong>{{ item.product.price * item.quantity | currency:'BOB':'Bs ':'1.0-0' }}</strong></div> }
+        <div class="summary-total"><strong>Total parcial</strong><strong>{{ cart.total() | currency:'BOB':'Bs ':'1.0-0' }}</strong></div>
+        <p>Envío y disponibilidad se confirman al coordinar el pedido.</p>
+      </aside>
+    </div>
+  }
+</main>

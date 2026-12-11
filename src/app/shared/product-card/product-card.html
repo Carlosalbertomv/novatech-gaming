@@ -1,0 +1,15 @@
+<article class="product-card">
+  <a class="product-image" [routerLink]="['/productos', product().id]" [attr.aria-label]="'Ver ' + product().name">
+    <img [src]="product().image" [alt]="product().name" loading="lazy">
+    @if (product().badge) { <span class="product-badge">{{ product().badge }}</span> }
+    <span class="image-arrow">↗</span>
+  </a>
+  <div class="product-info">
+    <span class="product-category">{{ product().categoryLabel }}</span>
+    <a class="product-name" [routerLink]="['/productos', product().id]">{{ product().name }}</a>
+    <div class="product-bottom">
+      <strong>{{ product().price | currency:'BOB':'Bs ':'1.0-0' }}</strong>
+      <a class="detail-link" [routerLink]="['/productos', product().id]">Ver detalle <span>→</span></a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,27 @@
+.back-link { display: inline-block; margin-bottom: 26px; color: var(--muted); font-size: 12px; text-decoration: none; }
+.back-link:hover { color: var(--cyan); }
+.detail-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: start; gap: 54px; }
+.detail-image { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+.detail-image img { display: block; width: 100%; aspect-ratio: 1.15; object-fit: cover; }
+.detail-copy { padding: 7px 0; }
+.detail-badge { color: var(--purple); }
+.detail-copy h1 { margin: 12px 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.05em; }
+.detail-description { max-width: 520px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.detail-price { margin-top: 24px; color: var(--cyan); font-family: 'Space Grotesk', sans-serif; font-size: 27px; font-weight: 700; }
+.detail-price small { display: block; margin-top: 5px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 400; }
+.spec-list { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.spec-list h2 { margin: 0 0 13px; font-size: 13px; }
+.spec-list div { display: flex; gap: 10px; margin-top: 10px; color: #b6bbca; font-size: 12px; }
+.spec-list div span { color: var(--cyan); }
+.purchase-row { display: flex; gap: 12px; margin-top: 27px; }
+.quantity-control { display: flex; height: 48px; align-items: center; border: 1px solid var(--line); border-radius: 9px; }
+.quantity-control button { width: 39px; height: 100%; border: 0; background: transparent; color: var(--text); cursor: pointer; font-size: 18px; }
+.quantity-control span { min-width: 25px; text-align: center; font-size: 13px; }
+.add-button { flex: 1; }
+.added-note { margin: 13px 0 0; color: var(--green); font-size: 12px; }
+.added-note a { color: var(--cyan); }
+.delivery-note { margin-top: 22px; color: var(--muted); font-size: 11px; }
+.delivery-note span { margin-right: 7px; color: var(--green); }
+.not-found-product { padding: 90px 20px; text-align: center; }
+.not-found-product h1 { margin-bottom: 24px; font-family: 'Space Grotesk', sans-serif; }
+@media (max-width: 780px) { .detail-grid { grid-template-columns: 1fr; gap: 26px; } .detail-image img { aspect-ratio: 1.35; } }

@@ -1,0 +1,33 @@
+<main class="container page-shell">
+  <header class="page-intro"><span class="eyebrow">TU SELECCIÓN</span><h1>Tu carrito<span>.</span></h1><p>Revisa tu selección antes de continuar.</p></header>
+  @if (cart.items().length) {
+    <div class="cart-layout">
+      <section class="cart-items" aria-label="Productos en el carrito">
+        @for (item of cart.items(); track item.product.id) {
+          <article class="cart-item">
+            <a class="cart-product-image" [routerLink]="['/productos', item.product.id]"><img [src]="item.product.image" [alt]="item.product.name" loading="lazy"></a>
+            <div class="cart-product-info"><span class="eyebrow">{{ item.product.categoryLabel }}</span><a [routerLink]="['/productos', item.product.id]">{{ item.product.name }}</a><small>{{ item.product.price | currency:'BOB':'Bs ':'1.0-0' }} c/u</small></div>
+            <div class="cart-quantity">
+              <button type="button" (click)="cart.setQuantity(item.product.id, item.quantity - 1)" [attr.aria-label]="'Disminuir cantidad de ' + item.product.name">−</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" (click)="cart.setQuantity(item.product.id, item.quantity + 1)" [attr.aria-label]="'Aumentar cantidad de ' + item.product.name">+</button>
+            </div>
+            <strong class="cart-subtotal">{{ item.product.price * item.quantity | currency:'BOB':'Bs ':'1.0-0' }}</strong>
+            <button class="remove-item" type="button" (click)="cart.remove(item.product.id)" [attr.aria-label]="'Eliminar ' + item.product.name">×</button>
+          </article>
+        }
+      </section>
+      <aside class="order-summary surface-card">
+        <h2>Resumen del pedido</h2>
+        <div><span>Productos ({{ cart.itemCount() }})</span><span>{{ cart.total() | currency:'BOB':'Bs ':'1.0-0' }}</span></div>
+        <div><span>Envío</span><span class="shipping-note">A coordinar</span></div>
+        <div class="summary-total"><strong>Total parcial</strong><strong>{{ cart.total() | currency:'BOB':'Bs ':'1.0-0' }}</strong></div>
+        <a class="button button-primary checkout-button" routerLink="/checkout">Finalizar compra <span>→</span></a>
+        <a class="continue-shopping" routerLink="/productos">Seguir explorando</a>
+        <p>La disponibilidad y entrega se confirmarán contigo antes del pago.</p>
+      </aside>
+    </div>
+  } @else {
+    <section class="empty-cart surface-card"><span class="empty-icon">⌑</span><h2>Tu carrito está esperando su primer upgrade.</h2><p>Explora nuestro catálogo y encuentra tu próximo favorito.</p><a class="button button-primary" routerLink="/productos">Ver productos <span>→</span></a></section>
+  }
+</main>

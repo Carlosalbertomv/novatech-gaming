@@ -1,0 +1,21 @@
+.page-intro h1 span { color: var(--cyan); }
+.checkout-layout { display: grid; grid-template-columns: 1fr 330px; align-items: start; gap: 24px; }
+.checkout-form { padding: 26px; }
+.checkout-form h2, .order-summary h2 { margin: 0 0 21px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+.full-field { grid-column: 1/-1; }
+.confirm-button { margin-top: 23px; }
+.form-disclaimer { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
+.order-summary { padding: 22px; }
+.checkout-product { display: flex; justify-content: space-between; gap: 12px; margin: 13px 0; color: #b7bdca; font-size: 11px; }
+.checkout-product small { color: var(--muted); }
+.checkout-product strong { color: var(--text); white-space: nowrap; }
+.order-summary .summary-total { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); font-size: 13px; }
+.summary-total strong:last-child { color: var(--cyan); }
+.order-summary > p { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.success-card { display: flex; max-width: 620px; min-height: 390px; align-items: center; justify-content: center; flex-direction: column; margin: 50px auto; padding: 40px; text-align: center; }
+.success-mark { display: grid; width: 56px; height: 56px; place-items: center; margin-bottom: 23px; border: 1px solid rgba(103,232,180,.35); border-radius: 50%; background: rgba(103,232,180,.1); color: var(--green); font-size: 26px; }
+.success-card h1 { margin: 12px 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(29px, 4vw, 42px); letter-spacing: -.04em; }
+.success-card p { max-width: 470px; margin: 0 0 24px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+@media (max-width: 850px) { .checkout-layout { grid-template-columns: 1fr; } .order-summary { grid-row: 1; } }
+@media (max-width: 560px) { .checkout-form { padding: 19px; } .form-grid { grid-template-columns: 1fr; } .full-field { grid-column: auto; } }

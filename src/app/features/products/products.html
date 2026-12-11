@@ -1,0 +1,26 @@
+<main class="container page-shell">
+  <header class="page-intro">
+    <span class="eyebrow">HARDWARE PARA TU PRÓXIMO NIVEL</span>
+    <h1>Elige tu <span>equipamiento.</span></h1>
+    <p>Desde setups completos hasta ese componente que te faltaba. Encuentra lo que buscas y cuenta con nosotros para elegir bien.</p>
+  </header>
+  <section class="catalog-tools" aria-label="Filtros de catálogo">
+    <div class="category-filters">
+      @for (item of productService.categories; track item.id) {
+        <button type="button" class="filter-chip" [class.selected]="category() === item.id" (click)="category.set(item.id)">{{ item.label }}</button>
+      }
+    </div>
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="Buscar productos..." [value]="query()" (input)="query.set($any($event.target).value)" aria-label="Buscar productos por nombre">
+    </label>
+  </section>
+  <div class="results-line"><span>{{ filteredProducts().length }} productos</span><span>Precios en bolivianos (BOB)</span></div>
+  @if (filteredProducts().length) {
+    <div class="product-grid catalog-grid">
+      @for (product of filteredProducts(); track product.id) { <nova-product-card [product]="product" /> }
+    </div>
+  } @else {
+    <div class="empty-results"><span>⌕</span><h2>No encontramos resultados</h2><p>Prueba otra búsqueda o selecciona una categoría diferente.</p><button class="button button-secondary" type="button" (click)="query.set(''); category.set('all')">Limpiar filtros</button></div>
+  }
+</main>

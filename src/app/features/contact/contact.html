@@ -1,0 +1,21 @@
+<main class="container page-shell">
+  <header class="page-intro"><span class="eyebrow">ESTAMOS PARA AYUDARTE</span><h1>Hablemos de tu <span>próximo setup.</span></h1><p>¿Tienes una pregunta o necesitas una recomendación? Nuestro equipo está listo para ayudarte.</p></header>
+  <section class="contact-grid">
+    <div class="contact-details">
+      <a class="contact-card surface-card" href="https://wa.me/59170000000" target="_blank" rel="noopener noreferrer"><span class="contact-icon">↗</span><span><small>WHATSAPP</small><b>+591 700 00000</b><em>Escríbenos directamente</em></span></a>
+      <div class="contact-card surface-card"><span class="contact-icon">⌖</span><span><small>VISÍTANOS</small><b>Zona Equipetrol · Santa Cruz</b><em>Bolivia · dirección referencial</em></span></div>
+      <div class="contact-card surface-card"><span class="contact-icon">◷</span><span><small>HORARIOS</small><b>Lunes a sábado</b><em>09:00–19:00 · Domingo cerrado</em></span></div>
+      <div class="map-frame"><iframe title="Mapa de Santa Cruz de la Sierra, Bolivia" src="https://maps.google.com/maps?q=Santa%20Cruz%20de%20la%20Sierra%2C%20Bolivia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><span>Ubicación de referencia · Santa Cruz, Bolivia</span></div>
+    </div>
+    <form class="contact-form surface-card" #contactForm="ngForm" (ngSubmit)="sendMessage(contactForm)">
+      @if (sent()) { <div class="form-success" role="status">✓ Mensaje recibido. Gracias por escribirnos; te responderemos pronto.</div> }
+      <h2>Envíanos un mensaje</h2><p>Déjanos tus datos y te responderemos a la brevedad.</p>
+      <div class="form-field"><label for="contact-name">Nombre</label><input id="contact-name" name="name" ngModel required minlength="2" autocomplete="name" placeholder="¿Cómo te llamas?"><span class="form-error" [hidden]="!contactForm.submitted || !contactForm.controls['name']?.invalid">Ingresa tu nombre.</span></div>
+      <div class="form-field"><label for="contact-email">Correo electrónico</label><input id="contact-email" name="email" ngModel required email autocomplete="email" placeholder="tu@correo.com"><span class="form-error" [hidden]="!contactForm.submitted || !contactForm.controls['email']?.invalid">Ingresa un correo válido.</span></div>
+      <div class="form-field"><label for="contact-subject">¿En qué podemos ayudarte?</label><input id="contact-subject" name="subject" ngModel required placeholder="Asesoría, productos, soporte..."></div>
+      <div class="form-field"><label for="contact-message">Tu mensaje</label><textarea id="contact-message" name="message" ngModel required minlength="10" placeholder="Cuéntanos un poco más..."></textarea><span class="form-error" [hidden]="!contactForm.submitted || !contactForm.controls['message']?.invalid">Escribe un mensaje de al menos 10 caracteres.</span></div>
+      <button class="button button-primary" type="submit">Enviar mensaje <span>→</span></button>
+      <small class="data-note">Formulario de demostración: no se envían datos a un servidor.</small>
+    </form>
+  </section>
+</main>

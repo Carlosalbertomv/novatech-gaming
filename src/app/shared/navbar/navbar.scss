@@ -1,0 +1,25 @@
+:host { display: block; }
+.site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(8,10,16,.86); backdrop-filter: blur(18px); }
+.nav-shell { display: flex; min-height: 78px; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
+.brand-mark { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid var(--cyan); border-radius: 12px; color: var(--cyan); font-size: 22px; font-weight: 800; box-shadow: 0 0 22px rgba(0,227,255,.12); }
+.brand-name { position: relative; font-size: 14px; font-weight: 800; letter-spacing: .12em; }
+.brand-name > span { color: var(--cyan); }
+.brand-name small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; letter-spacing: .32em; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { color: #a4a8b7; font-size: 13px; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.nav-links a.active:not(.cart-link) { text-shadow: 0 0 18px rgba(0,227,255,.45); }
+.cart-link { display: flex; align-items: center; gap: 9px; }
+.cart-link svg { width: 19px; height: 19px; color: var(--cyan); }
+.cart-count { display: grid; min-width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--cyan); color: #080a10; font-size: 11px; }
+.menu-toggle { display: none; }
+@media (max-width: 720px) {
+  .nav-shell { min-height: 68px; }
+  .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; justify-content: center; gap: 5px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: transparent; }
+  .menu-toggle span { height: 2px; border-radius: 2px; background: var(--text); }
+  .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 18px; border-bottom: 1px solid var(--line); background: #0b0d14; }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { padding: 13px 4px; }
+  .cart-link { width: fit-content; }
+}
